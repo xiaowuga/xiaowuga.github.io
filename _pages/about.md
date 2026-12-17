@@ -26,8 +26,8 @@ You can find my CV here: [**Download CV (PDF)**](cv/JingEnCV.pdf).
 Outside of research, I enjoy speedcubing, with a sub-20-second 3×3 solve.
 
 # 🔥 News
+- *2026.12*: &nbsp;🎉🎉 One paper got accepted by ICLR 2027.
 - *2026.11*: &nbsp;🎉🎉 I joined Bambu Lab as a research intern.
-- *2025.03*: &nbsp;🎉🎉 One paper got accepted by ACM Transactions on Graphics (SIGGRAPH 2025).
 
 # 💻 Internships
 - <img src='images/logos/bambulab.svg' alt='Bambu Lab' style='height:1.3em; vertical-align:middle'> *2026.11 - now*, **Research Intern**, Bambu Lab, working on 3D agents with [Buyu Li](https://libuyu.github.io/) and [Duoteng Xu](https://scholar.google.com/citations?view_op=list_works&hl=zh-CN&hl=zh-CN&user=uDz-ISgAAAAJ).
@@ -36,6 +36,19 @@ Outside of research, I enjoy speedcubing, with a sub-20-second 3×3 solve.
 # 📝 Selected Publications
 
 <sup>*</sup> Equal contribution, <sup>$\dagger$</sup> Corresponding author
+
+<div class='paper-box'><div class='paper-box-image'><div><img src='images/TrieMesh.png' alt="TrieMesh" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[**TrieMesh: Structured Frontier Representation for Autoregressive Artistic Mesh Generation**](https://xiaowuga.github.io/)
+
+**ICLR 2017, CCF-A**
+
+**Jing-En Jiang**, Zihan Zhao, Senbo Wang, Xibin Song, Shiqing Xin, Pan Ji, Changhe Tu
+
+
+</div>
+</div>
 
 
 <div class='paper-box'><div class='paper-box-image'><div><img src='images/DeFillet2.jpg' alt="DeFillet" width="100%"></div></div>
