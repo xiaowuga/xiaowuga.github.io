@@ -42,7 +42,7 @@ Outside of research, I enjoy speedcubing, with a sub-20-second 3×3 solve.
 
 [**TrieMesh: Structured Frontier Representation for Autoregressive Artistic Mesh Generation**](https://xiaowuga.github.io/)
 
-**ICLR 2017, CCF-A**
+**ICLR 2027, CCF-A**
 
 **Jing-En Jiang**, Zihan Zhao, Senbo Wang, Xibin Song, Shiqing Xin, Pan Ji, Changhe Tu
 
