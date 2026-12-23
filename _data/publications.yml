@@ -1,0 +1,62 @@
+- id: triemesh
+  title: "TrieMesh: Structured Frontier Representation for Autoregressive Artistic Mesh Generation"
+  image: TrieMesh.png
+  alt: "Frontier expansion and its tree representation in TrieMesh"
+  venue: ICLR 2027
+  rank: CCF-A
+  authors: Jing-En Jiang, Zihan Zhao, Senbo Wang, Xibin Song, Shiqing Xin, Pan Ji, Changhe Tu
+  links:
+    OpenReview: https://openreview.net/forum?id=7cbJEyW0YQ
+
+- id: defillet
+  title: "DeFillet: Detection and Removal of Fillet Regions in Polygonal CAD Models"
+  image: DeFillet2.jpg
+  alt: "Rounded transitions highlighted on blue CAD parts before removal"
+  venue: SIGGRAPH 2025 · ACM Transactions on Graphics
+  rank: CCF-A
+  authors: Jing-En Jiang, Hanxiao Wang, Mingyang Zhao, Dong-Ming Yan, Shuangmin Chen, Shiqing Xin, Changhe Tu, Wenping Wang
+  links:
+    Paper: /pub/static/pdf/Defillet_Sig_2025.pdf
+    Project: /pub/DeFillet.html
+    Video: https://www.bilibili.com/video/BV1aCtMzPEXe/
+    Code: https://github.com/xiaowuga/DeFillet
+    Windows: https://github.com/xiaowuga/DeFillet/releases/tag/v1.0
+
+- id: clureg
+  title: Correspondence-Free Non-Rigid Point Set Registration Using Unsupervised Clustering Analysis
+  image: CVPR24.png
+  alt: "Non-rigid registration of two point sets using clusters"
+  venue: IEEE CVPR 2024 · Highlight
+  rank: CCF-A
+  authors: Mingyang Zhao, Jing-En Jiang, Lei Ma, Shiqing Xin, Gaofeng Meng, Dong-Ming Yan
+  links:
+    Paper: https://openaccess.thecvf.com/content/CVPR2024/papers/Zhao_Correspondence-Free_Non-Rigid_Point_Set_Registration_Using_Unsupervised_Clustering_Analysis_CVPR_2024_paper.pdf
+    Project: https://zikai1.github.io/pub/CluReg/index.html
+    Code: https://github.com/zikai1/CVPR24_PointSetReg
+    Poster: https://zikai1.github.io/slides/CVPR24_Creg_poster.pdf
+
+- id: primfit
+  title: Structure-Aware Surface Reconstruction via Primitive Assembly
+  image: PrimFit.png
+  alt: "Reconstruction of a castle from geometric primitives"
+  venue: IEEE ICCV 2023
+  rank: CCF-A
+  authors: Jing-En Jiang*, Mingyang Zhao*, Shiqing Xin, Yanchao Yang, Hanxiao Wang, Xiaohong Jia, Dong-Ming Yan†
+  links:
+    Paper: https://openaccess.thecvf.com/content/ICCV2023/papers/Jiang_Structure-Aware_Surface_Reconstruction_via_Primitive_Assembly_ICCV_2023_paper.pdf
+    Video: https://www.youtube.com/watch?v=a5w2-0mOcS0
+    Code: https://github.com/xiaowuga/PrimFit
+    Windows: https://github.com/xiaowuga/PrimFit/releases
+    Poster: /slides/ICCV2023_PrimFit_poster_v3.pdf
+
+- id: edsf
+  title: "EDSF: Fast and Accurate Ellipse Detection via Disjoint-set Forest"
+  image: EDSF.jpg
+  alt: "Ellipses detected by EDSF in photographs"
+  venue: IEEE ICME 2022
+  rank: CCF-B
+  authors: Jing-En Jiang*, Mingyang Zhao*, Zeyu Shen, Dong-Ming Yan†
+  links:
+    Paper: https://ieeexplore.ieee.org/document/9859889
+    Code: https://github.com/xiaowuga/EDSF
+    Slides: /slides/EDSF_ICME_2022_v4.pptx

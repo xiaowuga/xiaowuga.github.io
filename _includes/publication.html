@@ -1,0 +1,17 @@
+{% assign paper_url = paper.links.Paper | default: paper.links.OpenReview %}
+{% capture author_name %}<strong>{{ site.author.name }}</strong>{% endcapture %}
+<article class="paper" id="{{ paper.id }}">
+  <a class="figure" href="/images/{{ paper.image }}" aria-label="Enlarge figure for {{ paper.title | escape }}">
+    <img src="/images/{{ paper.image }}" alt="{{ paper.alt | escape }}" loading="lazy">
+  </a>
+  <div>
+    <p class="venue">{{ paper.venue }} <span>· {{ paper.rank }}</span></p>
+    <h3><a href="{{ paper_url }}">{{ paper.title | escape }}</a></h3>
+    <p class="authors">{{ paper.authors | escape | replace: site.author.name, author_name | replace: "*", "<sup>*</sup>" | replace: "†", "<sup>†</sup>" }}</p>
+    <div class="resources">
+      {% for link in paper.links %}
+      <a class="outbound" href="{{ link[1] | escape }}">{{ link[0] }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</article>
