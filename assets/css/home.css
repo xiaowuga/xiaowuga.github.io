@@ -45,7 +45,7 @@ a:hover, summary:hover { text-decoration: underline; }
 a strong { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 img { display: block; max-width: 100%; }
-svg:not(.brand svg) {
+svg {
   flex: none;
   width: 17px;
   height: 17px;
@@ -73,9 +73,7 @@ nav, nav a, .contact, .contact a, .resources, summary, footer {
 }
 nav { gap: clamp(1rem, 3vw, 2.25rem); min-height: var(--header); font-size: .94rem; font-weight: 500; }
 nav a { gap: 6px; min-height: 44px; }
-.brand { margin-right: auto; gap: 11px; }
-.brand span { font: 500 1.4rem/1 var(--serif); letter-spacing: -.04em; color: var(--ink); }
-nav:has([href="#about-me"][aria-current]) .brand span { display: none; }
+.brand { margin-right: auto; color: var(--ink); font: 500 1.4rem/1 var(--serif); letter-spacing: -.035em; }
 .nav-link { color: var(--soft); border-bottom: 2px solid transparent; }
 nav a:hover { text-decoration: none; color: var(--accent); }
 .nav-link[aria-current] { color: var(--accent); border-bottom-color: currentColor; }
@@ -191,7 +189,7 @@ footer a { white-space: nowrap; }
 
 @media (max-width: 840px) {
   nav { font-size: .88rem; }
-  .brand span { display: none; }
+  .brand { font-size: 1.2rem; }
   #about-me { column-gap: 4%; }
   .history li { grid-template-columns: 44px 1fr; gap: 1px 14px; }
   .org-logo { grid-row: 1 / 3; align-self: start; margin-top: 2px; }
