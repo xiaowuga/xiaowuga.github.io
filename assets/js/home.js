@@ -1,6 +1,5 @@
 const navLinks = [...document.querySelectorAll('.nav-link')];
 const sections = navLinks.map(link => document.querySelector(link.hash));
-const morePapers = document.querySelector('#more-papers');
 const header = document.querySelector('.site-header');
 
 // Keep bookmarks from the previous, Markdown-generated headings working.
@@ -8,6 +7,7 @@ const aliases = {
   '-news': 'news',
   '-publications': 'publications',
   '-selected-publications': 'publications',
+  'more-papers': 'publications',
   '-internships': 'experience',
   '-education': 'education',
   '-educations': 'education',
@@ -19,9 +19,10 @@ function followBookmark() {
   const id = Object.hasOwn(aliases, oldId) ? aliases[oldId] : oldId;
   const target = document.getElementById(id);
   if (!target) return;
-  if (id !== oldId) history.replaceState(null, '', '#' + id);
-  if (morePapers && (id === 'publications' || morePapers.contains(target))) morePapers.open = true;
-  if (id !== oldId || target.closest('details')) target.scrollIntoView();
+  if (id !== oldId) {
+    history.replaceState(null, '', '#' + id);
+    target.scrollIntoView();
+  }
 }
 
 function highlightSection() {
@@ -44,15 +45,3 @@ highlightSection();
 window.addEventListener('hashchange', followBookmark);
 window.addEventListener('scroll', highlightSection, { passive: true });
 window.addEventListener('resize', highlightSection);
-if (morePapers) {
-  morePapers.addEventListener('toggle', highlightSection);
-  navLinks.find(link => link.hash === '#publications')?.addEventListener('click', () => {
-    morePapers.open = true;
-  });
-  let wasOpen;
-  window.addEventListener('beforeprint', () => {
-    wasOpen = morePapers.open;
-    morePapers.open = true;
-  });
-  window.addEventListener('afterprint', () => { morePapers.open = wasOpen; });
-}

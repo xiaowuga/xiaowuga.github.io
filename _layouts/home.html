@@ -65,22 +65,10 @@
 
     <section id="publications" aria-labelledby="publications-title">
       <h2 id="publications-title">Selected publications</h2>
-      {% for paper in site.data.publications limit:2 %}
+      {% for paper in site.data.publications %}
         {% include publication.html %}
       {% endfor %}
-      {% if site.data.publications.size > 2 %}
-      <details id="more-papers">
-        <summary>
-          <span class="expand">View all {{ site.data.publications.size }}</span>
-          <span class="collapse">Show fewer</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
-        </summary>
-        {% for paper in site.data.publications offset:2 %}
-          {% include publication.html %}
-        {% endfor %}
-        <p class="legend">* Equal contribution &nbsp; · &nbsp; † Corresponding author</p>
-      </details>
-      {% endif %}
+      <p class="legend">* Equal contribution &nbsp; · &nbsp; † Corresponding author</p>
     </section>
 
     {% for group in site.data.experience %}
