@@ -110,6 +110,8 @@ h1 span { color: var(--soft); font: 400 clamp(1.15rem, 2.4vw, 1.6rem)/1.3 SimSun
 }
 .bio { font-size: clamp(1rem, 1.8vw, 1.125rem); line-height: 1.6; max-width: 62ch; text-wrap: pretty; }
 .bio p + p { margin-top: 10px; }
+.hobby-label { white-space: nowrap; }
+.hobby-label img { display: inline-block; vertical-align: -.2em; width: 1.15em; height: 1.15em; }
 .contact { gap: 4px clamp(14px, 2.4vw, 25px); flex-wrap: wrap; align-self: start; font-size: .91rem; font-weight: 600; }
 .contact a { gap: 7px; min-height: 28px; }
 #news { display: grid; grid-template-columns: 18% auto; align-items: baseline; padding: 22px 0; border-block: 1px solid var(--line); }
