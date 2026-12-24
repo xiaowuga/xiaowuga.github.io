@@ -14,3 +14,5 @@ news:
 
 I’m a fourth-year Ph.D. student in Computer Science at [Shandong University](#education).
 I work on **3D generation** and **AI agents for CAD** to help designers create and edit 3D models for manufacturing.
+
+Outside of research, I enjoy **speedcubing**. I can solve a 3×3 cube in under 20 seconds.
