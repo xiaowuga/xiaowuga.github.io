@@ -74,9 +74,19 @@ nav, nav a, .contact, .contact a, .resources, footer {
 nav { gap: clamp(1rem, 3vw, 2.25rem); min-height: var(--header); font-size: .94rem; font-weight: 500; }
 nav a { gap: 6px; min-height: 44px; }
 .brand { margin-right: auto; color: var(--ink); font: 500 1.4rem/1 var(--serif); letter-spacing: -.035em; }
-.nav-link { color: var(--soft); border-bottom: 2px solid transparent; }
+.nav-link { color: var(--soft); position: relative; }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+}
 nav a:hover { text-decoration: none; color: var(--accent); }
-.nav-link[aria-current] { color: var(--accent); border-bottom-color: currentColor; }
+.nav-link[aria-current] { color: var(--accent); }
+.nav-link:is([aria-current], :hover, :focus-visible)::after { transform: scaleX(1); }
 .cv { color: var(--ink); border: 1px solid var(--line); border-radius: 6px; min-height: 36px; padding: 0 14px; font-weight: 600; }
 .cv:hover { background: var(--tint); }
 
@@ -142,7 +152,7 @@ time, .dates { color: var(--soft); font-size: .875rem; font-variant-numeric: tab
   padding: 6px;
 }
 .figure img { width: 100%; height: 100%; object-fit: contain; }
-.figure:hover { border-color: var(--accent); }
+.figure:is(:hover, :focus-visible) { border-color: var(--accent); }
 .venue { color: var(--accent); font-size: .85rem; font-weight: 600; }
 .venue span { color: var(--soft); font-weight: 400; white-space: nowrap; }
 .paper h3 { font-size: clamp(1rem, 1.9vw, 1.2rem); margin: 5px 0 7px; line-height: 1.35; letter-spacing: -.018em; text-wrap: pretty; }
@@ -153,7 +163,7 @@ h3 a:hover { color: var(--accent); }
 sup { line-height: 0; }
 .resources { flex-wrap: wrap; gap: 0 18px; margin-top: 6px; font-size: .86rem; font-weight: 600; }
 .resources a { padding: 3px 0; }
-.outbound::after { content: "↗"; margin-left: .25em; font-weight: 400; color: var(--accent); }
+.outbound::after { content: "↗"; display: inline-block; margin-left: .25em; font-weight: 400; color: var(--accent); }
 
 /* Experience, education and honors */
 .history { padding-top: 12px; }
@@ -176,6 +186,75 @@ sup { line-height: 0; }
 .dates { align-self: start; padding-top: 2px; }
 footer { justify-content: flex-end; margin-top: 32px; padding: 22px 0 36px; border-top: 1px solid var(--line); color: var(--soft); font-size: .9rem; }
 footer a { white-space: nowrap; }
+
+/* Motion, with a static fallback and reduced-motion support */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth; }
+  a { transition: color 160ms ease; }
+  .nav-link::after { transition: transform 220ms ease-out; }
+  .cv { transition: color 160ms ease, background-color 160ms ease, box-shadow 200ms ease; }
+  .figure { transition: border-color 180ms ease, box-shadow 220ms ease; }
+  .figure img, .contact svg, .outbound::after, .org-logo {
+    transition: transform 220ms ease-out, scale 220ms ease-out;
+  }
+
+  #about-me { animation: profile-enter 550ms ease-out both; }
+
+  @keyframes profile-enter {
+    from { opacity: .72; translate: 0 8px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 2px;
+      background: var(--accent);
+      opacity: .75;
+      pointer-events: none;
+      transform-origin: left;
+      animation: reading-progress 1ms linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    .paper, .history li {
+      animation: scroll-enter 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    @keyframes reading-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes scroll-enter {
+      from { translate: 0 7px; opacity: .86; }
+      to { translate: 0 0; opacity: 1; }
+    }
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .figure:is(:hover, :focus-visible) { box-shadow: 0 5px 18px color-mix(in srgb, var(--accent) 12%, transparent); }
+  .figure:is(:hover, :focus-visible) img { transform: scale(1.045); }
+  .cv:hover { box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 12%, transparent); }
+  .contact a:hover svg { transform: translateY(-2px); }
+  .outbound:is(:hover, :focus-visible)::after { transform: translate(2px, -2px); }
+  .history li:hover .org-logo { scale: 1.1; }
+
+  .hobby-label:hover img {
+    animation: cube-wiggle 480ms ease-in-out;
+  }
+
+  @keyframes cube-wiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-12deg) translateY(-1px); }
+    60% { transform: rotate(12deg) translateY(-1px); }
+  }
+}
 
 @media (max-width: 840px) {
   nav { font-size: .88rem; }
