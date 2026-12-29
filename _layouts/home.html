@@ -32,8 +32,11 @@
   <main class="wrap" id="main">
     <section id="about-me" aria-labelledby="name">
       <h1 id="name">{{ site.author.name }} <span lang="zh">江敬恩</span></h1>
-      <img class="portrait" src="/images/jing-en-jiang.webp" width="800" height="533"
-           alt="{{ site.author.name }}" fetchpriority="high">
+      <button class="portrait" type="button" aria-label="Play {{ site.author.name }}'s portrait effect">
+        <img class="portrait-image" src="/images/jing-en-jiang.webp" width="800" height="533"
+             alt="{{ site.author.name }}" fetchpriority="high">
+        <span class="portrait-sheen" aria-hidden="true"></span>
+      </button>
       <div class="bio">{{ content }}</div>
       <div class="contact">
         <a href="mailto:{{ site.author.email }}">

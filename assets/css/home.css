@@ -126,11 +126,49 @@ h1 {
 h1 span { color: var(--soft); font: 400 clamp(1.15rem, 2.4vw, 1.6rem)/1.3 SimSun, "Songti SC", serif; letter-spacing: .09em; }
 .portrait {
   grid-area: 1 / 2 / 4 / 3;
+  position: relative;
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1.06;
-  object-fit: cover;
+  padding: 0;
+  border: 0;
   border-radius: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+.portrait-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.portrait::before, .portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--accent);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.portrait-sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.portrait-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 25%, rgba(255, 255, 255, .34) 49%, transparent 70%);
+  transform: translateX(-110%);
+  opacity: 0;
 }
 .bio { font-size: clamp(1rem, 1.8vw, 1.125rem); line-height: 1.6; max-width: 62ch; text-wrap: pretty; }
 .bio p + p { margin-top: 10px; }
@@ -215,6 +253,21 @@ footer a { white-space: nowrap; }
 
   #about-me { animation: profile-enter 550ms ease-out both; }
 
+  .portrait.is-activated::before { animation: portrait-ripple 740ms ease-out both; }
+  .portrait.is-activated::after { animation: portrait-ripple 740ms 100ms ease-out both; }
+  .portrait.is-activated .portrait-sheen::after { animation: portrait-sheen 620ms ease-out both; }
+
+  @keyframes portrait-ripple {
+    0% { transform: scale(1); opacity: .65; }
+    100% { transform: scale(1.14); opacity: 0; }
+  }
+
+  @keyframes portrait-sheen {
+    0% { transform: translateX(-110%); opacity: 0; }
+    25% { opacity: 1; }
+    100% { transform: translateX(110%); opacity: 0; }
+  }
+
   @keyframes profile-enter {
     from { opacity: .72; translate: 0 8px; }
     to { opacity: 1; translate: 0 0; }
@@ -250,6 +303,10 @@ footer a { white-space: nowrap; }
       to { translate: 0 0; opacity: 1; }
     }
   }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .portrait.is-activated { box-shadow: 0 0 0 2px var(--accent); }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {

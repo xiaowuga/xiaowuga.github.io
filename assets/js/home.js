@@ -45,3 +45,16 @@ highlightSection();
 window.addEventListener('hashchange', followBookmark);
 window.addEventListener('scroll', highlightSection, { passive: true });
 window.addEventListener('resize', highlightSection);
+
+const portraitButton = document.querySelector('button.portrait');
+if (portraitButton) {
+  let portraitEffectTimeout;
+  portraitButton.addEventListener('click', () => {
+    clearTimeout(portraitEffectTimeout);
+    portraitButton.classList.remove('is-activated');
+    // Restart the effect if the avatar is clicked again before it finishes.
+    void portraitButton.offsetWidth;
+    portraitButton.classList.add('is-activated');
+    portraitEffectTimeout = setTimeout(() => portraitButton.classList.remove('is-activated'), 900);
+  });
+}
