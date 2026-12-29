@@ -193,6 +193,7 @@ sup { line-height: 0; }
 }
 .org-logo { object-fit: contain; }
 .org-logo[src$="v2fun.png"] { border-radius: 18%; }
+.org-logo[src$="amss.png"] { border-radius: 0; }
 .org-logo:is([src$="v2fun.png"], [src$="bambulab.svg"], [src$="icpc.png"], [src$="ccpc.png"]) { transform: scale(.9); }
 .history h3 { font-size: 1.05rem; letter-spacing: -.012em; line-height: 1.4; }
 .history h3 span { font-size: .92rem; font-weight: 400; color: var(--soft); letter-spacing: 0; }
