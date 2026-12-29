@@ -32,12 +32,8 @@
   <main class="wrap" id="main">
     <section id="about-me" aria-labelledby="name">
       <h1 id="name">{{ site.author.name }} <span lang="zh">江敬恩</span></h1>
-      <div class="portrait-frame">
-        <div class="portrait-card">
-          <img class="portrait" src="/images/jing-en-jiang.webp" width="800" height="533"
-               alt="{{ site.author.name }}" fetchpriority="high">
-        </div>
-      </div>
+      <img class="portrait" src="/images/jing-en-jiang.webp" width="800" height="533"
+           alt="{{ site.author.name }}" fetchpriority="high">
       <div class="bio">{{ content }}</div>
       <div class="contact">
         <a href="mailto:{{ site.author.email }}">
@@ -53,6 +49,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V6h5.5c6 0 6 9 0 9H4m5 0 5 6M22 3c-4-3-7 0-7 3s3 5.5 7 3V6h-2.5"/></svg>ResearchGate
         </a>
       </div>
+      <div class="hobby">{{ page.hobby | markdownify }}</div>
     </section>
 
     <section id="news" aria-labelledby="news-title">
