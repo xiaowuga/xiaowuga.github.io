@@ -11,8 +11,9 @@
   <link rel="icon" href="/images/favicon.ico">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/images/site.webmanifest">
-  <link rel="stylesheet" href="/assets/css/home.css">
-  <script src="/assets/js/home.js" defer></script>
+  {% assign home_asset_version = site.time | date: '%Y%m%d%H%M%S' %}
+  <link rel="stylesheet" href="/assets/css/home.css?v={{ home_asset_version }}">
+  <script src="/assets/js/home.js?v={{ home_asset_version }}" defer></script>
   {% if site.google_analytics_id %}{% include analytics.html %}{% endif %}
 </head>
 <body>
