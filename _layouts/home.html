@@ -1,34 +1,6 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{{ site.description | escape }}">
-  <meta name="color-scheme" content="light dark">
-  {% include seo.html %}
-  <meta property="og:description" content="{{ site.description | escape }}">
-  <meta property="og:image" content="{{ '/images/jing-en-jiang.webp' | absolute_url }}">
-  <link rel="icon" href="/images/favicon.ico">
-  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="manifest" href="/images/site.webmanifest">
-  {% assign home_asset_version = site.time | date: '%Y%m%d%H%M%S' %}
-  <link rel="stylesheet" href="/assets/css/home.css?v={{ home_asset_version }}">
-  <script src="/assets/js/home.js?v={{ home_asset_version }}" defer></script>
-  {% if site.google_analytics_id %}{% include analytics.html %}{% endif %}
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <nav class="wrap" aria-label="Main">
-      <a class="brand" href="#about-me" aria-label="Xiaowuga's Homepage – {{ site.author.name }}">Xiaowuga's Homepage</a>
-      {% for link in site.data.navigation.main %}
-      <a class="nav-link" href="{{ link.url }}">{{ link.title }}</a>
-      {% endfor %}
-      <a class="cv" href="/cv/JingEnCV.pdf" aria-label="CV (PDF)" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5"/></svg>CV
-      </a>
-    </nav>
-  </header>
+---
+layout: site
+---
 
   <main class="wrap" id="main">
     <section id="about-me" aria-labelledby="name">
@@ -99,5 +71,3 @@
   <footer class="wrap">
     <a href="#about-me">Back to top ↑</a>
   </footer>
-</body>
-</html>

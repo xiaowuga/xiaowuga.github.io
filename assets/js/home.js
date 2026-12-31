@@ -1,4 +1,4 @@
-const navLinks = [...document.querySelectorAll('.nav-link')];
+const navLinks = [...document.querySelectorAll('.nav-link[href^="#"]')];
 const sections = navLinks.map(link => document.querySelector(link.hash));
 const header = document.querySelector('.site-header');
 
@@ -40,11 +40,13 @@ function highlightSection() {
   });
 }
 
-followBookmark();
-highlightSection();
-window.addEventListener('hashchange', followBookmark);
-window.addEventListener('scroll', highlightSection, { passive: true });
-window.addEventListener('resize', highlightSection);
+if (navLinks.length) {
+  followBookmark();
+  highlightSection();
+  window.addEventListener('hashchange', followBookmark);
+  window.addEventListener('scroll', highlightSection, { passive: true });
+  window.addEventListener('resize', highlightSection);
+}
 
 const portraitButton = document.querySelector('button.portrait');
 if (portraitButton) {
