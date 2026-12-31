@@ -23,3 +23,14 @@ layout: site
   </article>
   <div class="post-footer"><a href="/blog/">← All posts</a></div>
 </main>
+<script>
+  window.MathJax = {
+    startup: { elements: ['.post-content'] },
+    tex: {
+      inlineMath: [['\\(', '\\)'], ['$', '$']],
+      tags: 'ams'
+    },
+    output: { displayOverflow: 'scroll' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js" defer></script>
